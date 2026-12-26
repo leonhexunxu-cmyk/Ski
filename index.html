@@ -4,576 +4,282 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ski Time 2027</title>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-
 <style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-body {
-    min-height: 100vh;
-    overflow-x: hidden;
-    font-family: "Montserrat", sans-serif;
-    background:
-        radial-gradient(circle at 50% 20%, rgba(0,200,255,.16), transparent 30%),
-        linear-gradient(135deg,#020817,#06182b 55%,#02050d);
-    color: white;
-    transition: background .5s, color .5s;
-}
-
-body.light {
-    background:
-        radial-gradient(circle at 50% 20%,rgba(0,170,255,.18),transparent 35%),
-        linear-gradient(135deg,#dff7ff,#fff 60%,#dcefff);
-    color: #07111f;
-}
-
-/* NEIGE */
-
-.snow {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 1;
-}
-
-.snow span {
-    position: absolute;
-    top: -20px;
-    color: white;
-    animation: fall linear infinite;
-    opacity: .8;
-}
-
-@keyframes fall {
-    to {
-        transform: translateY(110vh) rotate(360deg);
-    }
-}
-
-/* THEME */
-
-.theme {
-    position: fixed;
-    top: 20px;
-    right: 20px;
-    z-index: 20;
-    border: 1px solid rgba(255,255,255,.3);
-    background: rgba(255,255,255,.1);
-    backdrop-filter: blur(15px);
-    color: inherit;
-    border-radius: 50px;
-    padding: 11px 16px;
-    cursor: pointer;
-    font-weight: 700;
-    transition: .3s;
-}
-
-.theme:hover {
-    transform: scale(1.08);
-}
-
-/* INTRO */
-
-.intro {
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    background: #020817;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: opacity .7s, visibility .7s;
-}
-
-.intro.hide {
-    opacity: 0;
-    visibility: hidden;
-}
-
-.drop {
-    position: absolute;
-    width: 28px;
-    height: 40px;
-    background: linear-gradient(180deg,#8eeaff,#00aaff);
-    border-radius: 60% 60% 70% 70%;
-    transform: rotate(45deg);
-    top: -60px;
-    box-shadow: 0 0 20px #00c8ff,0 0 60px rgba(0,200,255,.8);
-    animation: dropFall 1s cubic-bezier(.2,.8,.2,1) forwards;
-}
-
-@keyframes dropFall {
-    0% { top: -60px; transform: rotate(45deg) scale(.7); }
-    75% { top: 48%; transform: rotate(45deg) scale(1); }
-    100% { top: 50%; transform: rotate(45deg) scale(.2); opacity: 0; }
-}
-
-.ripple {
-    position: absolute;
-    width: 20px;
-    height: 20px;
-    border: 3px solid #00c8ff;
-    border-radius: 50%;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%,-50%);
-    opacity: 0;
-    animation: ripple 1.2s .75s ease-out forwards;
-}
-
-@keyframes ripple {
-    0% { width: 20px; height: 20px; opacity: 1; }
-    100% { width: 350px; height: 140px; opacity: 0; }
-}
-
-.intro-title {
-    position: absolute;
-    bottom: 25%;
-    font-size: clamp(20px,5vw,50px);
-    font-weight: 900;
-    letter-spacing: 5px;
-    opacity: 0;
-    animation: introText 1s .6s forwards;
-}
-
-@keyframes introText {
-    to { opacity: 1; transform: translateY(-10px); }
-}
-
-/* CONTENU */
-
-.container {
-    position: relative;
-    z-index: 5;
-    width: min(1100px,92%);
-    margin: auto;
-    padding: 80px 0 60px;
-    text-align: center;
-}
-
-h1 {
-    font-size: clamp(38px,8vw,85px);
-    font-weight: 900;
-    letter-spacing: -3px;
-    background: linear-gradient(90deg,#fff,#7de8ff,#fff);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-
-.light h1 {
-    background: linear-gradient(90deg,#061426,#008fd1,#061426);
-    -webkit-background-clip: text;
-}
-
-.subtitle {
-    margin-top: 10px;
-    opacity: .7;
-    font-size: 15px;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-}
-
-.target-date {
-    margin-top: 25px;
-    font-size: clamp(20px,4vw,32px);
-    font-weight: 800;
-    color: #6eeaff;
-    text-shadow: 0 0 10px rgba(0,220,255,.6),0 0 30px rgba(0,220,255,.25);
-}
-
-.light .target-date {
-    color: #0087c1;
-}
-
-/* COUNTDOWN */
-
-.countdown {
-    margin-top: 45px;
-    display: grid;
-    grid-template-columns: repeat(6,1fr);
-    gap: 12px;
-}
-
-.card {
-    padding: 22px 10px;
-    border-radius: 20px;
-    background: rgba(255,255,255,.07);
-    border: 1px solid rgba(255,255,255,.15);
-    backdrop-filter: blur(15px);
-    box-shadow: 0 10px 40px rgba(0,0,0,.25);
-    transition: .3s;
-}
-
-.card:hover {
-    transform: translateY(-7px);
-    box-shadow: 0 15px 45px rgba(0,200,255,.2);
-}
-
-.number {
-    font-family: "Space Mono",monospace;
-    font-size: clamp(25px,4vw,45px);
-    font-weight: 700;
-    color: #fff;
-    text-shadow: 0 0 10px rgba(0,220,255,.7),0 0 25px rgba(0,220,255,.3);
-}
-
-.light .card {
-    background: rgba(255,255,255,.65);
-    border-color: rgba(0,80,120,.15);
-}
-
-.light .number {
-    color: #07111f;
-}
-
-.label {
-    margin-top: 7px;
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    opacity: .6;
-}
-
-/* MILLISECONDES */
-
-.milliseconds {
-    margin-top: 15px;
-    font-family: "Space Mono",monospace;
-    font-size: clamp(18px,3vw,30px);
-    color: #70eaff;
-    text-shadow: 0 0 15px rgba(0,220,255,.8);
-}
-
-/* PROGRESSION */
-
-.progress-section {
-    margin-top: 55px;
-    padding: 25px;
-    border-radius: 24px;
-    background: rgba(255,255,255,.06);
-    border: 1px solid rgba(255,255,255,.12);
-    backdrop-filter: blur(15px);
-}
-
-.progress-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 14px;
-    font-size: 13px;
-    gap: 10px;
-}
-
-.progress-title {
-    font-weight: 700;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-}
-
-#progressText {
-    font-family: "Space Mono",monospace;
-    color: #70eaff;
-    white-space: nowrap;
-}
-
-.progress {
-    width: 100%;
-    height: 18px;
-    border-radius: 50px;
-    background: rgba(255,255,255,.1);
-    overflow: hidden;
-    box-shadow: inset 0 0 10px rgba(0,0,0,.3);
-}
-
-.bar {
-    width: 0%;
-    height: 100%;
-    border-radius: inherit;
-    background: linear-gradient(90deg,#00aaff,#70f0ff,#fff);
-    box-shadow: 0 0 10px #00c8ff,0 0 30px rgba(0,200,255,.7);
-    transition: width .15s linear;
-}
-
-.progress-dates {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 10px;
-    font-size: 11px;
-    opacity: .6;
-}
-
-/* MONTAGNES */
-
-.mountains {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 180px;
-    z-index: 2;
-    pointer-events: none;
-}
-
-.mountain {
-    position: absolute;
-    bottom: 0;
-    width: 0;
-    height: 0;
-    border-left: 180px solid transparent;
-    border-right: 180px solid transparent;
-    border-bottom: 230px solid rgba(5,35,60,.8);
-}
-
-.mountain:nth-child(1) { left: -100px; }
-.mountain:nth-child(2) { left: 20%; transform: scale(1.3); }
-.mountain:nth-child(3) { right: 10%; transform: scale(1.1); }
-.mountain:nth-child(4) { right: -150px; }
-
-/* RESPONSIVE */
-
-@media(max-width:800px) {
-    .countdown { grid-template-columns: repeat(3,1fr); }
-    .container { padding-top: 70px; }
-}
-
-@media(max-width:500px) {
-    .countdown { grid-template-columns: repeat(2,1fr); }
-    .progress-section { padding: 18px; }
-    h1 { letter-spacing: -2px; }
-    .progress-title { letter-spacing: 1px; }
-}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;overflow-x:hidden;font-family:"Montserrat",sans-serif;background:radial-gradient(circle at 50% 20%,rgba(0,200,255,.16),transparent 30%),linear-gradient(135deg,#020817,#06182b 55%,#02050d);color:white;transition:background .5s,color .5s}
+body.light{background:radial-gradient(circle at 50% 20%,rgba(0,170,255,.18),transparent 35%),linear-gradient(135deg,#dff7ff,#fff 60%,#dcefff);color:#07111f}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:1}
+.snow span{position:absolute;top:-20px;color:white;animation:fall linear infinite;opacity:.8}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.theme{position:fixed;top:20px;right:20px;z-index:20;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);backdrop-filter:blur(15px);color:inherit;border-radius:50px;padding:11px 16px;cursor:pointer;font-weight:700;transition:.3s}
+.theme:hover{transform:scale(1.08)}
+.intro{position:fixed;inset:0;z-index:100;background:#020817;display:flex;align-items:center;justify-content:center;transition:opacity .7s,visibility .7s}
+.intro.hide{opacity:0;visibility:hidden}
+.drop{position:absolute;width:28px;height:40px;background:linear-gradient(180deg,#8eeaff,#00aaff);border-radius:60% 60% 70% 70%;transform:rotate(45deg);top:-60px;box-shadow:0 0 20px #00c8ff,0 0 60px rgba(0,200,255,.8);animation:dropFall 1s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes dropFall{0%{top:-60px;transform:rotate(45deg) scale(.7)}75%{top:48%;transform:rotate(45deg) scale(1)}100%{top:50%;transform:rotate(45deg) scale(.2);opacity:0}}
+.ripple{position:absolute;width:20px;height:20px;border:3px solid #00c8ff;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);opacity:0;animation:ripple 1.2s .75s ease-out forwards}
+@keyframes ripple{0%{width:20px;height:20px;opacity:1}100%{width:350px;height:140px;opacity:0}}
+.intro-title{position:absolute;bottom:25%;font-size:clamp(20px,5vw,50px);font-weight:900;letter-spacing:5px;opacity:0;animation:introText 1s .6s forwards}
+@keyframes introText{to{opacity:1;transform:translateY(-10px)}}
+.container{position:relative;z-index:5;width:min(1100px,92%);margin:auto;padding:80px 0 60px;text-align:center}
+h1{font-size:clamp(38px,8vw,85px);font-weight:900;letter-spacing:-3px;background:linear-gradient(90deg,#fff,#7de8ff,#fff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.light h1{background:linear-gradient(90deg,#061426,#008fd1,#061426);-webkit-background-clip:text}
+.subtitle{margin-top:10px;opacity:.7;font-size:15px;letter-spacing:4px;text-transform:uppercase}
+.target-date{margin-top:25px;font-size:clamp(20px,4vw,32px);font-weight:800;color:#6eeaff;text-shadow:0 0 10px rgba(0,220,255,.6),0 0 30px rgba(0,220,255,.25)}
+.light .target-date{color:#0087c1}
+.countdown{margin-top:45px;display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.card{padding:22px 10px;border-radius:20px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(15px);box-shadow:0 10px 40px rgba(0,0,0,.25);transition:.3s}
+.card:hover{transform:translateY(-7px);box-shadow:0 15px 45px rgba(0,200,255,.2)}
+.number{font-family:"Space Mono",monospace;font-size:clamp(25px,4vw,45px);font-weight:700;color:#fff;text-shadow:0 0 10px rgba(0,220,255,.7),0 0 25px rgba(0,220,255,.3)}
+.light .card{background:rgba(255,255,255,.65);border-color:rgba(0,80,120,.15)}
+.light .number{color:#07111f}
+.label{margin-top:7px;font-size:11px;text-transform:uppercase;letter-spacing:2px;opacity:.6}
+.milliseconds{margin-top:15px;font-family:"Space Mono",monospace;font-size:clamp(18px,3vw,30px);color:#70eaff;text-shadow:0 0 15px rgba(0,220,255,.8)}
+.progress-section,.time-converter{margin-top:25px;padding:25px;border-radius:24px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(15px)}
+.progress-section{margin-top:55px}
+.progress-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-size:13px;gap:10px}
+.progress-title,.converter-title{font-weight:800;letter-spacing:2px;text-transform:uppercase}
+#progressText{font-family:"Space Mono",monospace;color:#70eaff;white-space:nowrap}
+.progress{width:100%;height:18px;border-radius:50px;background:rgba(255,255,255,.1);overflow:hidden;box-shadow:inset 0 0 10px rgba(0,0,0,.3)}
+.bar{width:0%;height:100%;border-radius:inherit;background:linear-gradient(90deg,#00aaff,#70f0ff,#fff);box-shadow:0 0 10px #00c8ff,0 0 30px rgba(0,200,255,.7);transition:width .15s linear}
+.progress-dates{display:flex;justify-content:space-between;margin-top:10px;font-size:11px;opacity:.6}
+.converter-header{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:22px;text-align:left}
+.converter-subtitle{font-size:11px;opacity:.55;margin-top:6px}
+.precision-control{display:flex;align-items:center;gap:8px;font-size:12px;white-space:nowrap}
+.precision-control select{background:#102b40;color:white;border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:8px;cursor:pointer}
+.converter-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.converter-card{padding:20px 10px;border-radius:15px;background:rgba(0,180,255,.07);border:1px solid rgba(100,220,255,.13);display:flex;flex-direction:column;gap:9px;text-align:center;min-width:0;transition:.25s}
+.converter-card:hover{transform:translateY(-4px);border-color:#00c8ff;box-shadow:0 0 20px rgba(0,200,255,.15)}
+.converter-value{font-family:"Space Mono",monospace;font-size:clamp(17px,3vw,27px);font-weight:700;color:#70eaff;overflow-wrap:anywhere}
+.converter-label{font-size:10px;letter-spacing:2px;opacity:.55}
+.light .converter-card{background:rgba(0,140,200,.06)}
+.light .converter-value{color:#0087c1}
+.light .precision-control select{background:white;color:#07111f}
+.mountains{position:fixed;bottom:0;left:0;width:100%;height:180px;z-index:2;pointer-events:none}
+.mountain{position:absolute;bottom:0;width:0;height:0;border-left:180px solid transparent;border-right:180px solid transparent;border-bottom:230px solid rgba(5,35,60,.8)}
+.mountain:nth-child(1){left:-100px}
+.mountain:nth-child(2){left:20%;transform:scale(1.3)}
+.mountain:nth-child(3){right:10%;transform:scale(1.1)}
+.mountain:nth-child(4){right:-150px}
+@media(max-width:800px){.countdown{grid-template-columns:repeat(3,1fr)}.container{padding-top:70px}}
+@media(max-width:500px){.countdown{grid-template-columns:repeat(2,1fr)}.progress-section,.time-converter{padding:17px} .converter-grid{grid-template-columns:repeat(2,1fr)}h1{letter-spacing:-2px}.progress-title{letter-spacing:1px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 </style>
 </head>
-
 <body>
-
-<div class="intro" id="intro">
-    <div class="drop"></div>
-    <div class="ripple"></div>
-    <div class="intro-title">PRÊT POUR LE SKI ?</div>
-</div>
-
+<div class="intro" id="intro"><div class="drop"></div><div class="ripple"></div><div class="intro-title">PRÊT POUR LE SKI ?</div></div>
 <div class="snow" id="snow"></div>
-
-<button class="theme" id="themeBtn">☀️ / 🌙</button>
-
+<button class="theme" id="themeBtn" type="button" aria-label="Changer le thème">☀️ / 🌙</button>
 <main class="container">
+  <div class="subtitle">Le départ approche</div>
+  <h1>SKI TIME</h1>
+  <div class="target-date">06 FÉVRIER 2027</div>
 
-    <div class="subtitle">Le départ approche</div>
-    <h1>SKI TIME</h1>
+  <section class="countdown" aria-label="Compte à rebours">
+    <div class="card"><div class="number" id="months">0</div><div class="label">Mois</div></div>
+    <div class="card"><div class="number" id="weeks">0</div><div class="label">Semaines</div></div>
+    <div class="card"><div class="number" id="days">0</div><div class="label">Jours</div></div>
+    <div class="card"><div class="number" id="hours">0</div><div class="label">Heures</div></div>
+    <div class="card"><div class="number" id="minutes">0</div><div class="label">Minutes</div></div>
+    <div class="card"><div class="number" id="seconds">0</div><div class="label">Secondes</div></div>
+  </section>
+  <div class="milliseconds" id="milliseconds">.000</div>
 
-    <div class="target-date">06 FÉVRIER 2027</div>
+  <section class="progress-section" aria-label="Progression cumulative">
+    <div class="progress-top">
+      <div class="progress-title">Progression vers le ski</div>
+      <div id="progressText">0.0000%</div>
+    </div>
+    <div class="progress" role="progressbar" aria-label="Progression jusqu'au départ" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
+      <div class="bar" id="bar"></div>
+    </div>
+    <div class="progress-dates"><span>13/09/2026</span><span>06/02/2027</span></div>
+  </section>
 
-    <section class="countdown">
-
-        <div class="card">
-            <div class="number" id="months">0</div>
-            <div class="label">Mois</div>
-        </div>
-
-        <div class="card">
-            <div class="number" id="weeks">0</div>
-            <div class="label">Semaines</div>
-        </div>
-
-        <div class="card">
-            <div class="number" id="days">0</div>
-            <div class="label">Jours</div>
-        </div>
-
-        <div class="card">
-            <div class="number" id="hours">0</div>
-            <div class="label">Heures</div>
-        </div>
-
-        <div class="card">
-            <div class="number" id="minutes">0</div>
-            <div class="label">Minutes</div>
-        </div>
-
-        <div class="card">
-            <div class="number" id="seconds">0</div>
-            <div class="label">Secondes</div>
-        </div>
-
-    </section>
-
-    <div class="milliseconds" id="milliseconds">.000</div>
-
-    <section class="progress-section">
-
-        <div class="progress-top">
-            <div class="progress-title">Progression vers le ski</div>
-            <div id="progressText">0.0000%</div>
-        </div>
-
-        <div class="progress">
-            <div class="bar" id="bar"></div>
-        </div>
-
-        <div class="progress-dates">
-            <span>13/09/2026</span>
-            <span>06/02/2027</span>
-        </div>
-
-    </section>
-
+  <section class="time-converter" aria-label="Convertisseur de temps restant">
+    <div class="converter-header">
+      <div>
+        <div class="converter-title">TIME CONVERTER</div>
+        <div class="converter-subtitle">Temps restant dans différentes unités</div>
+      </div>
+      <div class="precision-control">
+        <label for="precision">Décimales</label>
+        <select id="precision">
+          <option value="0">0</option><option value="1">1</option><option value="2" selected>2</option>
+          <option value="3">3</option><option value="4">4</option><option value="5">5</option>
+          <option value="6">6</option><option value="7">7</option><option value="8">8</option>
+        </select>
+      </div>
+    </div>
+    <div class="converter-grid">
+      <div class="converter-card"><span class="converter-value" id="totalMonths">0</span><span class="converter-label">MOIS</span></div>
+      <div class="converter-card"><span class="converter-value" id="totalWeeks">0</span><span class="converter-label">SEMAINES</span></div>
+      <div class="converter-card"><span class="converter-value" id="totalDays">0</span><span class="converter-label">JOURS</span></div>
+      <div class="converter-card"><span class="converter-value" id="totalHours">0</span><span class="converter-label">HEURES</span></div>
+      <div class="converter-card"><span class="converter-value" id="totalMinutes">0</span><span class="converter-label">MINUTES</span></div>
+      <div class="converter-card"><span class="converter-value" id="totalSeconds">0</span><span class="converter-label">SECONDES</span></div>
+    </div>
+  </section>
 </main>
-
-<div class="mountains">
-    <div class="mountain"></div>
-    <div class="mountain"></div>
-    <div class="mountain"></div>
-    <div class="mountain"></div>
-</div>
+<div class="mountains" aria-hidden="true"><div class="mountain"></div><div class="mountain"></div><div class="mountain"></div><div class="mountain"></div></div>
 
 <script>
+"use strict";
 
-/* NEIGE */
-
-const snow = document.getElementById("snow");
-
-for (let i = 0; i < 80; i++) {
-    const flake = document.createElement("span");
-
-    flake.textContent = "❄";
-    flake.style.left = Math.random() * 100 + "%";
-    flake.style.fontSize = (5 + Math.random() * 10) + "px";
-    flake.style.animationDuration = (5 + Math.random() * 8) + "s";
-    flake.style.animationDelay = (-Math.random() * 10) + "s";
-
-    snow.appendChild(flake);
-}
-
-/* DATES FIXES */
-
+/* DATES FIXES : progression du 13 septembre 2026 au 6 février 2027 */
 const startDate = new Date(2026, 8, 13, 0, 0, 0, 0);
 const target = new Date(2027, 1, 6, 0, 0, 0, 0);
+const MS_SECOND = 1000;
+const MS_MINUTE = 60 * MS_SECOND;
+const MS_HOUR = 60 * MS_MINUTE;
+const MS_DAY = 24 * MS_HOUR;
 
 /* ELEMENTS */
+const elements = {
+  months: document.getElementById("months"),
+  weeks: document.getElementById("weeks"),
+  days: document.getElementById("days"),
+  hours: document.getElementById("hours"),
+  minutes: document.getElementById("minutes"),
+  seconds: document.getElementById("seconds"),
+  milliseconds: document.getElementById("milliseconds"),
+  bar: document.getElementById("bar"),
+  progressText: document.getElementById("progressText"),
+  progressTrack: document.getElementById("progressTrack"),
+  precision: document.getElementById("precision")
+};
 
-const monthsEl = document.getElementById("months");
-const weeksEl = document.getElementById("weeks");
-const daysEl = document.getElementById("days");
-const hoursEl = document.getElementById("hours");
-const minutesEl = document.getElementById("minutes");
-const secondsEl = document.getElementById("seconds");
-const millisecondsEl = document.getElementById("milliseconds");
-
-const bar = document.getElementById("bar");
-const progressText = document.getElementById("progressText");
-
-/* FORMATAGE */
-
-function pad(number, length = 2) {
-    return String(number).padStart(length, "0");
+function pad(value, length = 2) {
+  return String(value).padStart(length, "0");
 }
 
-/* COMPTE À REBOURS */
-
+/* Compte à rebours en unités successives, avec mois calendaires */
 function updateCountdown(now) {
+  const remaining = Math.max(0, target.getTime() - now.getTime());
 
-    if (now >= target) {
-        monthsEl.textContent = "0";
-        weeksEl.textContent = "0";
-        daysEl.textContent = "0";
-        hoursEl.textContent = "00";
-        minutesEl.textContent = "00";
-        secondsEl.textContent = "00";
-        millisecondsEl.textContent = ".000";
-        return;
+  if (remaining === 0) {
+    elements.months.textContent = "0";
+    elements.weeks.textContent = "0";
+    elements.days.textContent = "0";
+    elements.hours.textContent = "00";
+    elements.minutes.textContent = "00";
+    elements.seconds.textContent = "00";
+    elements.milliseconds.textContent = ".000";
+    return;
+  }
+
+  let anchor = new Date(now);
+  let months = 0;
+
+  while (true) {
+    const next = new Date(anchor);
+    next.setMonth(next.getMonth() + 1);
+    if (next <= target) {
+      anchor = next;
+      months++;
+    } else {
+      break;
     }
+  }
 
-    let anchor = new Date(now);
-    let months = 0;
+  let diff = target.getTime() - anchor.getTime();
+  const weeks = Math.floor(diff / (7 * MS_DAY));
+  diff -= weeks * 7 * MS_DAY;
 
-    while (true) {
-        const next = new Date(anchor);
-        next.setMonth(next.getMonth() + 1);
+  const days = Math.floor(diff / MS_DAY);
+  diff -= days * MS_DAY;
 
-        if (next <= target) {
-            anchor = next;
-            months++;
-        } else {
-            break;
-        }
-    }
+  const hours = Math.floor(diff / MS_HOUR);
+  diff -= hours * MS_HOUR;
 
-    let diff = target - anchor;
+  const minutes = Math.floor(diff / MS_MINUTE);
+  diff -= minutes * MS_MINUTE;
 
-    const weeks = Math.floor(diff / (1000 * 60 * 60 * 24 * 7));
-    diff -= weeks * 7 * 24 * 60 * 60 * 1000;
+  const seconds = Math.floor(diff / MS_SECOND);
+  const milliseconds = diff - seconds * MS_SECOND;
 
-    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-    diff -= days * 24 * 60 * 60 * 1000;
-
-    const hours = Math.floor(diff / (1000 * 60 * 60));
-    diff -= hours * 60 * 60 * 1000;
-
-    const minutes = Math.floor(diff / (1000 * 60));
-    diff -= minutes * 60 * 1000;
-
-    const seconds = Math.floor(diff / 1000);
-    const milliseconds = diff % 1000;
-
-    monthsEl.textContent = months;
-    weeksEl.textContent = weeks;
-    daysEl.textContent = days;
-    hoursEl.textContent = pad(hours);
-    minutesEl.textContent = pad(minutes);
-    secondsEl.textContent = pad(seconds);
-    millisecondsEl.textContent = "." + pad(milliseconds, 3);
+  elements.months.textContent = months;
+  elements.weeks.textContent = weeks;
+  elements.days.textContent = days;
+  elements.hours.textContent = pad(hours);
+  elements.minutes.textContent = pad(minutes);
+  elements.seconds.textContent = pad(seconds);
+  elements.milliseconds.textContent = "." + pad(milliseconds, 3);
 }
 
-/* BARRE DE PROGRESSION CUMULATIVE */
-
+/* Barre cumulative : elle ne repart jamais à zéro chaque jour */
 function updateProgress(now) {
+  const totalTime = target.getTime() - startDate.getTime();
+  const elapsedTime = now.getTime() - startDate.getTime();
+  const percent = Math.max(0, Math.min(100, (elapsedTime / totalTime) * 100));
 
-    const totalTime = target - startDate;
-    const elapsedTime = now - startDate;
-
-    let percent = (elapsedTime / totalTime) * 100;
-
-    percent = Math.max(0, Math.min(100, percent));
-
-    bar.style.width = percent + "%";
-    progressText.textContent = percent.toFixed(4) + "%";
+  elements.bar.style.width = percent + "%";
+  elements.progressText.textContent = percent.toFixed(4) + "%";
+  elements.progressTrack.setAttribute("aria-valuenow", percent.toFixed(2));
 }
 
-/* BOUCLE D'ANIMATION */
+/* Conversions indépendantes du même temps restant */
+function updateTimeConverter(now) {
+  const remaining = Math.max(0, target.getTime() - now.getTime());
+  const precision = Number(elements.precision.value);
+  const averageMonthMs = MS_DAY * 365.2425 / 12;
 
+  const conversions = {
+    totalMonths: remaining / averageMonthMs,
+    totalWeeks: remaining / (7 * MS_DAY),
+    totalDays: remaining / MS_DAY,
+    totalHours: remaining / MS_HOUR,
+    totalMinutes: remaining / MS_MINUTE,
+    totalSeconds: remaining / MS_SECOND
+  };
+
+  for (const [id, value] of Object.entries(conversions)) {
+    document.getElementById(id).textContent = value.toFixed(precision);
+  }
+}
+
+/* Neige */
+const snow = document.getElementById("snow");
+const snowFragment = document.createDocumentFragment();
+
+for (let i = 0; i < 80; i++) {
+  const flake = document.createElement("span");
+  flake.textContent = "❄";
+  flake.style.left = Math.random() * 100 + "%";
+  flake.style.fontSize = (5 + Math.random() * 10) + "px";
+  flake.style.animationDuration = (5 + Math.random() * 8) + "s";
+  flake.style.animationDelay = (-Math.random() * 10) + "s";
+  snowFragment.appendChild(flake);
+}
+snow.appendChild(snowFragment);
+
+/* Boucle d'actualisation */
 function animate() {
-
-    const now = new Date();
-
-    updateCountdown(now);
-    updateProgress(now);
-
-    requestAnimationFrame(animate);
+  const now = new Date();
+  updateCountdown(now);
+  updateProgress(now);
+  updateTimeConverter(now);
+  requestAnimationFrame(animate);
 }
-
 animate();
 
-/* INTRO */
-
-setTimeout(() => {
-    document.getElementById("intro").classList.add("hide");
+/* Intro */
+window.setTimeout(() => {
+  document.getElementById("intro").classList.add("hide");
 }, 1800);
 
-/* MODE CLAIR / SOMBRE */
-
+/* Mode clair / sombre */
 document.getElementById("themeBtn").addEventListener("click", () => {
-    document.body.classList.toggle("light");
+  document.body.classList.toggle("light");
 });
 
+/* Le réglage de précision actualise immédiatement les valeurs */
+elements.precision.addEventListener("change", () => {
+  updateTimeConverter(new Date());
+});
 </script>
-
 </body>
 </html>
